@@ -27,7 +27,6 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install, verify, and build
         run: |
@@ -52,7 +51,7 @@ jobs:
 
           cp dist/arthas-tool.mjs "$STAGE/dist/arthas-tool.mjs"
           cp -r skills "$STAGE/skills"
-          cp plugin.json mcp_config.json mcp.json .mcp.json package.json README.md "$STAGE/"
+          cp plugin.json mcp_config.json mcp.json .mcp.json package.json README.md LICENSE "$STAGE/"
           cp -r .codex-plugin .claude-plugin .agents "$STAGE/"
 
           tar -czf "arthas-agent-tool-${TAG}.tar.gz" -C "$STAGE" .
@@ -70,9 +69,3 @@ jobs:
             "arthas-tool-${TAG}.mjs" \
             --title "arthas-agent-tool ${TAG}" \
             --generate-notes
-
-      - name: Publish to npm (optional, requires NPM_TOKEN secret)
-        if: ${{ secrets.NPM_TOKEN != '' }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --access public

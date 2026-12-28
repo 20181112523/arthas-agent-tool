@@ -26,40 +26,31 @@
 
 ## 1. 免克隆一键安装（终端用户推荐）
 
-不想克隆代码仓库时，可以直接通过**一键安装脚本**（拉取 GitHub Releases 预构建产物）或 **npm** 安装。
+不想克隆代码仓库时，直接运行跨平台交互式安装脚本，从 **GitHub Releases** 拉取预构建产物。
 
 > **环境要求**：Node.js `>= 20.0.0` + JDK（含 `java` 与 `jps`，兼容 JDK 8 ~ JDK 25）。
 
-### 方式 A：跨平台一键安装脚本（从 GitHub Releases 下载）
-
-脚本会自动下载预打包产物、安装到本机插件目录（默认 `~/.gemini/config/plugins/arthas-agent-tool`）、生成带绝对路径的 `mcp_config.json`，并打印可直接粘贴到任意 MCP 客户端的配置片段：
-
-**macOS / Linux**：
+### macOS / Linux
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/20181112523/arthas-agent-tool/main/install.sh | bash
 ```
 
-**Windows PowerShell**：
+### Windows PowerShell
 
 ```powershell
 irm https://raw.githubusercontent.com/20181112523/arthas-agent-tool/main/install.ps1 | iex
 ```
 
-支持的可选环境变量：
-- `ARTHAS_TOOL_VERSION`：指定版本（如 `v0.1.0`，默认 `latest`）
-- `ARTHAS_TOOL_DIR`：自定义安装目录（默认 `~/.gemini/config/plugins/arthas-agent-tool`）
-- `ARTHAS_TOOL_SKILL_DIR`：额外同步一份 Skill 的目标目录（例如 `~/.agents/skills/arthas-diagnostics`）
+### 安装向导行为说明
 
-### 方式 B：通过 npm 安装（仓库发布到 npm 后可用）
-
-```bash
-# 全局安装 CLI（直接获得 arthas-tool 命令）
-npm install -g arthas-agent-tool
-
-# 或零安装直接运行
-npx -y arthas-agent-tool doctor
-```
+1. **自动扫描本机 Agent**：启动后会自动检测本机是否安装了 **Antigravity**、**Codex**、**Claude Code**，并在菜单中标出 `[已检测到]` / `[未检测到]`。
+2. **交互式多选安装**：你可以自由勾选要安装的目标（如 `1,4` 或 `all`），支持同时安装 **全局 CLI 命令 `arthas-tool`**（写入 `~/.local/bin` / `%USERPROFILE%\.local\bin`）。
+3. **未检测到 Agent 时的提示**：如果本机未安装上述 3 个 Agent，脚本会明确提示并引导你按 [第 5 节 独立配置 MCP / Skill](#5-场景三独立配置-mcp--skill通用-agent-客户端) 接入 Cursor / Windsurf / Cline / OpenCode 等其他通用 Agent。
+4. **可选环境变量**（适合静默/脚本化安装）：
+   - `ARTHAS_TOOL_TARGETS`：跳过交互直接指定目标（例如 `1,4`、`antigravity,cli`、`all`）
+   - `ARTHAS_TOOL_VERSION`：指定版本（如 `v0.1.0`，默认 `latest`）
+   - `ARTHAS_TOOL_HOME`：自定义核心产物存放目录（默认 `~/.arthas-agent-tool`）
 
 ---
 
@@ -184,7 +175,7 @@ arthas-tool install
 
 #### 方案 B：使用全局命令名（最简洁，无路径依赖）
 
-先执行 `npm link`（或发布到 npm 后执行 `npm i -g arthas-agent-tool`），再配置：
+通过一键安装脚本勾选「全局 CLI 命令」，或在本地源码目录执行 `npm link` 后，即可直接写：
 
 ```json
 {
@@ -192,19 +183,6 @@ arthas-tool install
     "arthas-agent-tool": {
       "command": "arthas-tool",
       "args": ["mcp"]
-    }
-  }
-}
-```
-
-#### 方案 C：通过 `npx` 零安装启动（发布到 npm 后适用）
-
-```json
-{
-  "mcpServers": {
-    "arthas-agent-tool": {
-      "command": "npx",
-      "args": ["-y", "arthas-agent-tool", "mcp"]
     }
   }
 }
@@ -297,8 +275,7 @@ arthas-tool install
 - **`.github/workflows/ci.yml`**：在 `push` / `pull_request` 时自动在 `ubuntu-latest` 与 `windows-latest`（Node 20 & 22）运行 `typecheck`、`build`、`test` 与 CLI 冒烟检查。
 - **`.github/workflows/release.yml`**：推送 `v*` 标签（或手动触发 `workflow_dispatch`）时自动执行：
   1. 校验并打包 `dist/arthas-tool.mjs` 与多平台清单；
-  2. 生成便携归档包 `arthas-agent-tool-<tag>.tar.gz`、`arthas-agent-tool-<tag>.zip` 以及独立文件 `arthas-tool-<tag>.mjs` 并创建 **GitHub Release**；
-  3. 若在仓库 Secrets 中配置了 `NPM_TOKEN`，自动执行 `npm publish --access public` 发布到 npm。
+  2. 生成便携归档包 `arthas-agent-tool-<tag>.tar.gz`、`arthas-agent-tool-<tag>.zip` 以及独立文件 `arthas-tool-<tag>.mjs` 并创建 **GitHub Release**。
 
 发布新版本步骤：
 
