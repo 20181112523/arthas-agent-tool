@@ -1,6 +1,6 @@
 {
   "name": "arthas-agent-tool",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cross-platform Java runtime diagnostic CLI and MCP plugin powered by Arthas for AI Agents.",
   "type": "module",
   "license": "MIT",

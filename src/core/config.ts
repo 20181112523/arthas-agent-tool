@@ -1,6 +1,6 @@
 export const TOOL_NAME = 'arthas-agent-tool';
 export const CLI_NAME = 'arthas-tool';
-export const TOOL_VERSION = '0.1.0';
+export const TOOL_VERSION = '0.1.1';
 
 export const DEFAULT_ARTHAS_VERSION = '4.3.6';
 export const DEFAULT_REPO_MIRROR = 'aliyun';

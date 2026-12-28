@@ -1,7 +1,7 @@
 {
   "name": "arthas-agent-tool",
   "displayName": "Arthas Java Diagnostics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cross-platform Java runtime diagnostics for AI Agents powered by Arthas 4.3.6 (read-only guardrails by default).",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
