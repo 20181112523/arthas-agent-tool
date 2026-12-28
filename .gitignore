@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.test-dist/
+*.jar
+*.log
+.DS_Store
+Thumbs.db
+.idea/

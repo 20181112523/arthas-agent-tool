@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install, verify, and build
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+          npm test
+
+      - name: Package portable release archives
+        id: pkg
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          STAGE="release-stage"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/dist"
+
+          cp dist/arthas-tool.mjs "$STAGE/dist/arthas-tool.mjs"
+          cp -r skills "$STAGE/skills"
+          cp plugin.json mcp_config.json mcp.json .mcp.json package.json README.md "$STAGE/"
+          cp -r .codex-plugin .claude-plugin .agents "$STAGE/"
+
+          tar -czf "arthas-agent-tool-${TAG}.tar.gz" -C "$STAGE" .
+          (cd "$STAGE" && zip -qr "../arthas-agent-tool-${TAG}.zip" .)
+          cp dist/arthas-tool.mjs "arthas-tool-${TAG}.mjs"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.pkg.outputs.tag }}"
+          gh release create "$TAG" \
+            "arthas-agent-tool-${TAG}.tar.gz" \
+            "arthas-agent-tool-${TAG}.zip" \
+            "arthas-tool-${TAG}.mjs" \
+            --title "arthas-agent-tool ${TAG}" \
+            --generate-notes
+
+      - name: Publish to npm (optional, requires NPM_TOKEN secret)
+        if: ${{ secrets.NPM_TOKEN != '' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

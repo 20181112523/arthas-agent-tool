@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "arthas-agent-tool": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/arthas-tool.mjs",
+        "mcp"
+      ]
+    }
+  }
+}

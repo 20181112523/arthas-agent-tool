@@ -1,0 +1,40 @@
+{
+  "name": "arthas-agent-tool",
+  "version": "0.1.0",
+  "description": "Cross-platform Java runtime diagnostic CLI and MCP plugin powered by Arthas for AI Agents.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/20181112523/arthas-agent-tool.git"
+  },
+  "homepage": "https://github.com/20181112523/arthas-agent-tool#readme",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "arthas-tool": "./dist/arthas-tool.mjs"
+  },
+  "files": [
+    "dist/arthas-tool.mjs",
+    "skills/",
+    "plugin.json",
+    "mcp_config.json",
+    "mcp.json",
+    ".mcp.json",
+    ".codex-plugin/",
+    ".agents/",
+    ".claude-plugin/",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

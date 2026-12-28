@@ -1,0 +1,14 @@
+{
+  "name": "arthas-agent-tool-marketplace",
+  "owner": {
+    "name": "arthas-agent-tool"
+  },
+  "plugins": [
+    {
+      "name": "arthas-agent-tool",
+      "version": "0.1.0",
+      "description": "Cross-platform Java runtime diagnostics for AI Agents powered by Arthas 4.3.6 (read-only guardrails by default).",
+      "source": "."
+    }
+  ]
+}
