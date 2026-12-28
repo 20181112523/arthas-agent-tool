@@ -50,7 +50,7 @@ jobs:
           mkdir -p "$STAGE/dist"
 
           cp dist/arthas-tool.mjs "$STAGE/dist/arthas-tool.mjs"
-          cp -r skills "$STAGE/skills"
+          cp -r skills assets "$STAGE/"
           cp plugin.json mcp_config.json mcp.json .mcp.json package.json README.md LICENSE "$STAGE/"
           cp -r .codex-plugin .claude-plugin .agents "$STAGE/"
 

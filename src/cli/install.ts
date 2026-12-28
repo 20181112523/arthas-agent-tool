@@ -36,6 +36,7 @@ export async function installAntigravityPlugin(options: {
   const distEntry = path.join(packageRoot, 'dist', 'arthas-tool.mjs');
   const pluginJson = path.join(packageRoot, 'plugin.json');
   const skillsDir = path.join(packageRoot, 'skills');
+  const assetsDir = path.join(packageRoot, 'assets');
 
   if (!existsSync(distEntry)) {
     throw new Error(
@@ -53,6 +54,7 @@ export async function installAntigravityPlugin(options: {
   const targetPluginJson = path.join(targetDir, 'plugin.json');
   const targetMcpConfig = path.join(targetDir, 'mcp_config.json');
   const targetSkillsDir = path.join(targetDir, 'skills');
+  const targetAssetsDir = path.join(targetDir, 'assets');
 
   await mkdir(targetDistDir, { recursive: true });
   await copyFile(distEntry, targetEntry);
@@ -60,6 +62,9 @@ export async function installAntigravityPlugin(options: {
 
   if (existsSync(skillsDir)) {
     await cp(skillsDir, targetSkillsDir, { recursive: true, force: true });
+  }
+  if (existsSync(assetsDir)) {
+    await cp(assetsDir, targetAssetsDir, { recursive: true, force: true });
   }
 
   const mcpConfig = {

@@ -17,6 +17,7 @@
   },
   "files": [
     "dist/arthas-tool.mjs",
+    "assets/",
     "skills/",
     "plugin.json",
     "mcp_config.json",

@@ -3,6 +3,7 @@
   "displayName": "Arthas Java Diagnostics",
   "version": "0.1.0",
   "description": "Cross-platform Java runtime diagnostics for AI Agents powered by Arthas 4.3.6 (read-only guardrails by default).",
+  "logo": "assets/logo.png",
   "suggestedPrompts": [
     "List local Java processes and run a JVM health snapshot",
     "Trace slow calls on a Java service method exceeding 100ms",

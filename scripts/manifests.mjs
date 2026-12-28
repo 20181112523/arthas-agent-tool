@@ -36,6 +36,7 @@ export async function syncManifests() {
       displayName: 'Arthas Java Diagnostics',
       version,
       description,
+      logo: 'assets/logo.png',
       suggestedPrompts,
     }),
   );
